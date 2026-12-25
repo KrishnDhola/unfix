@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { statSync } from 'node:fs'
+import { rmSync, statSync, symlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { repo } from './helpers.js'
@@ -91,6 +91,12 @@ test('tests that do not load the change, and failing tests', t => {
   assert.deepEqual(tests, { nothing: 'unused', wrong: 'broken', later: 'unclear' })
   assert.equal(status, 1)
   assert.deepEqual(r.verdicts('other.test.js').tests, { nothing: 'unused' })
+  // The same folder by another name
+  r.cwd = `${r.dir}-link`
+  symlinkSync(r.dir, r.cwd, 'junction')
+  t.after(() => rmSync(r.cwd))
+  assert.deepEqual(r.verdicts('other.test.js').tests, { nothing: 'unused' })
+  assert.deepEqual(r.verdicts(join(r.cwd, 'other.test.js')).tests, { nothing: 'unused' })
 })
 
 test('a build', t => {

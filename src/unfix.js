@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
-import { extname, join, relative } from 'node:path'
+import { extname, relative, resolve } from 'node:path'
 import { classify } from './classify.js'
 import { UserError, changedFiles, fileAt, findBase, findRoot, git, gitDir } from './git.js'
-import { execute, groupByRunner, runTests } from './runners.js'
+import { execute, groupByRunner, real, runTests } from './runners.js'
 import { Swap } from './swap.js'
 
 const CODE = /^\.([cm]?[jt]sx?|vue|svelte|astro|py)$/
@@ -112,7 +112,7 @@ export async function unfix({ cwd, base: wantedBase, paths = [], build, python, 
 
   const { ref, base } = findBase(root, wantedBase)
   const changes = changedFiles(root, base).map(file => ({ ...file, kind: classify(file.path) }))
-  const only = paths.map(path => relative(root, join(cwd, path)).replaceAll('\\', '/'))
+  const only = paths.map(path => relative(real(root), real(resolve(cwd, path))).replaceAll('\\', '/'))
   const selected = path => only.length === 0 || only.some(name => name === '' || path === name || path.startsWith(`${name}/`))
   const testFiles = changes.filter(file => ['js', 'py'].includes(file.kind) && file.after && selected(file.path))
   const sources = changes.filter(file => file.kind === 'source' && file.regular)

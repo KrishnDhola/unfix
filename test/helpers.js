@@ -45,7 +45,7 @@ export function repo(t, files) {
     exists: path => existsSync(join(dir, path)),
     start: (...args) => spawn(process.execPath, [CLI, ...args], { cwd: dir, env }),
     run(...args) {
-      const { status, stdout, stderr } = spawnSync(process.execPath, [CLI, ...args], { cwd: dir, env, encoding: 'utf8' })
+      const { status, stdout, stderr } = spawnSync(process.execPath, [CLI, ...args], { cwd: this.cwd ?? dir, env, encoding: 'utf8' })
       return { status, stdout, stderr }
     },
     /** The verdict of every test, and the whole result. */

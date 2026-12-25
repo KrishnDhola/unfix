@@ -169,7 +169,8 @@ export function execute(file, args, { cwd, env, timeout, shell = false }) {
   })
 }
 
-const real = path => {
+/** One spelling for a path that can be written in several ways: links, or short names on Windows. */
+export const real = path => {
   try {
     return realpathSync.native(path)
   } catch {
