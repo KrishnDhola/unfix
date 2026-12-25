@@ -1,0 +1,19 @@
+name: unfix
+description: Takes the change of a pull request out, runs its new tests again, and shows which ones still pass
+branding: { icon: rotate-ccw, color: red }
+inputs:
+  args:
+    description: Options and test files, as on the command line
+    default: ''
+  working-directory:
+    description: Where to run it
+    default: .
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        UNFIX_ARGS: ${{ inputs.args }}
+      # xargs splits the options at spaces and keeps quoted ones together, without running anything in them
+      run: printf '%s' "$UNFIX_ARGS" | xargs node "$GITHUB_ACTION_PATH/src/cli.js"

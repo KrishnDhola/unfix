@@ -1,0 +1,44 @@
+{
+  "name": "unfix",
+  "version": "0.1.0",
+  "description": "Finds new tests that still pass when your change is taken out",
+  "keywords": [
+    "testing",
+    "tests",
+    "regression",
+    "vitest",
+    "jest",
+    "pytest",
+    "code-review",
+    "pull-request",
+    "ci",
+    "tdd",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "author": "Krishn Dhola",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KrishnDhola/unfix.git"
+  },
+  "homepage": "https://github.com/KrishnDhola/unfix#readme",
+  "bugs": "https://github.com/KrishnDhola/unfix/issues",
+  "type": "module",
+  "bin": {
+    "unfix": "src/cli.js"
+  },
+  "files": [
+    "src/*.js",
+    "src/*.py"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=2 test/*.test.js"
+  },
+  "devDependencies": {
+    "jest": "^30.0.0",
+    "vitest": "^4.0.0"
+  }
+}
