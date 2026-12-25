@@ -1,6 +1,6 @@
 # unfix
 
-[![npm](https://img.shields.io/npm/v/unfix)](https://www.npmjs.com/package/unfix)
+[![npm](https://img.shields.io/npm/v/%40krishndhola%2Funfix)](https://www.npmjs.com/package/@krishndhola/unfix)
 [![Tests](https://github.com/KrishnDhola/unfix/actions/workflows/test.yml/badge.svg)](https://github.com/KrishnDhola/unfix/actions/workflows/test.yml)
 
 **Your new tests pass. Would they also pass without your fix?**
@@ -18,7 +18,7 @@ This happens to everyone, and even more often when a coding agent writes the tes
 On the branch with your change, committed or not:
 
 ```sh
-npx unfix
+npx @krishndhola/unfix
 ```
 
 You need Node.js 20 or newer and Git. It works with **Vitest**, **Jest** and **pytest**, and there is nothing to set up.
@@ -41,18 +41,20 @@ You need Node.js 20 or newer and Git. It works with **Vitest**, **Jest** and **p
 
 ## Options
 
+Install it with `npm install --save-dev @krishndhola/unfix` or `npm install --global @krishndhola/unfix`, or write `npx @krishndhola/unfix` in place of `unfix`.
+
 ```sh
-npx unfix --base develop              # you started from another branch or commit
-npx unfix --base HEAD~1               # only the last commit
-npx unfix src/cart.test.js            # only some of the tests
-npx unfix --build "npm run build"     # your tests run built files
-npx unfix --python .venv/bin/python   # pytest is in another Python
-npx unfix --strict                    # fail on every hollow test
-npx unfix --json                      # for scripts
-npx unfix -- --config jest.ci.js      # options for the test runner
+unfix --base develop              # you started from another branch or commit
+unfix --base HEAD~1               # only the last commit
+unfix src/cart.test.js            # only some of the tests
+unfix --build "npm run build"     # your tests run built files
+unfix --python .venv/bin/python   # pytest is in another Python
+unfix --strict                    # fail on every hollow test
+unfix --json                      # for scripts
+unfix -- --config jest.ci.js      # options for the test runner
 ```
 
-Exit codes: `0` fine, `1` a test is broken or no test proves the change, `2` something went wrong. See `npx unfix --help` for the rest.
+Exit codes: `0` fine, `1` a test is broken or no test proves the change, `2` something went wrong. See `npx @krishndhola/unfix --help` for the rest.
 
 ## In GitHub Actions
 
@@ -82,7 +84,7 @@ jobs:
 Add this to your `AGENTS.md` or `CLAUDE.md`:
 
 ```md
-After you fix a bug or add a feature with tests, run `npx unfix`.
+After you fix a bug or add a feature with tests, run `npx @krishndhola/unfix`.
 If it says that a test is hollow, the test passes without your change.
 Rewrite it so that it fails without the change, or say why it should stay.
 ```

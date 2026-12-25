@@ -1,5 +1,5 @@
 {
-  "name": "unfix",
+  "name": "@krishndhola/unfix",
   "version": "0.1.0",
   "description": "Finds new tests that still pass when your change is taken out",
   "keywords": [
@@ -40,5 +40,8 @@
   "devDependencies": {
     "jest": "^30.0.0",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
