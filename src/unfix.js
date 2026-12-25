@@ -63,7 +63,8 @@ function pickTests(root, base, tests, isNew) {
     if (!groups.has(key)) groups.set(key, { path, line: test.line, name: test.name, cases: [] })
     groups.get(key).cases.push(test)
   }
-  return { picked: [...groups.values()], unplaced }
+  const picked = [...groups.values()].sort((a, b) => a.path.localeCompare(b.path) || a.line - b.line)
+  return { picked, unplaced }
 }
 
 const lastLines = text => text.trim().split('\n').slice(-15).join('\n')
